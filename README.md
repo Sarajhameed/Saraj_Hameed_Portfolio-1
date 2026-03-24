@@ -1,4 +1,4 @@
-# Afghan Community Support Platform
+# Saraj_Hameed_Portfolio
 
 Next.js + Firebase MVP for supporting Afghan residents in Georgia with trusted help requests, volunteer coordination, resource discovery, and transparent donations.
 
