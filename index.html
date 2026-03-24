@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Saraj Hameed — Project & Case Management Specialist. 15+ years in international development, USAID programs, and social services.">
+<title>Saraj Hameed · Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='13' fill='white'>SH</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ─── Reset ────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;background:#f8fafc;color:#0f172a}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:inherit;background:none}
+input,textarea{font-family:inherit}
+ul{list-style:none}
+
+/* ─── Shell Layout ─────────────────────────────── */
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:232px;flex-shrink:0;height:100%;background:#fff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;padding:18px 12px;z-index:10}
+.main-col{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.page-area{flex:1;position:relative;overflow:hidden}
+
+/* ─── Page frames ──────────────────────────────── */
+.page-frame{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.page-frame.active{opacity:1;transform:translateY(0);pointer-events:all}
+#page-home{overflow-y:auto}
+
+/* ─── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+
+/* ─── Sidebar ──────────────────────────────────── */
+.sb-brand{display:flex;align-items:center;gap:11px;padding:6px 8px 18px;border-bottom:1px solid #e2e8f0;margin-bottom:14px}
+.sb-av{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.sb-name{font-size:13px;font-weight:700;color:#0f172a;line-height:1.3}
+.sb-role{font-size:10px;color:#94a3b8;line-height:1.3}
+.sb-nav{flex:1;display:flex;flex-direction:column;gap:3px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:500;color:#64748b;transition:all .15s;width:100%;text-align:left}
+.nav-btn:hover{background:#f8fafc;color:#0f172a}
+.nav-btn.active{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+.nav-btn i{width:17px;text-align:center;font-size:14px}
+.sb-foot{padding-top:14px;border-top:1px solid #e2e8f0}
+.avail-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block;animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ─── Mobile header ────────────────────────────── */
+.mob-header{display:none;height:54px;background:#fff;border-bottom:1px solid #e2e8f0;padding:0 16px;align-items:center;justify-content:space-between;flex-shrink:0}
+.mob-title{font-size:15px;font-weight:700;color:#0f172a}
+.icon-btn{width:36px;height:36px;border-radius:9px;background:#f1f5f9;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#475569;cursor:pointer;transition:all .15s}
+.icon-btn:hover{background:#e2e8f0;color:#0f172a}
+
+/* ─── Overlay & Drawer ─────────────────────────── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.overlay.vis{opacity:1;display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:268px;background:#fff;z-index:300;padding:18px 12px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 16px;border-bottom:1px solid #e2e8f0;margin-bottom:12px}
+
+/* ─── Buttons ──────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:50px;font-size:13px;font-weight:700;transition:all .2s;cursor:pointer;white-space:nowrap}
+.btn-sm{padding:7px 15px;font-size:12px}
+.btn-indigo{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.35)}
+.btn-indigo:hover{box-shadow:0 6px 20px rgba(79,70,229,.45);transform:translateY(-1px)}
+.btn-teal{background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;box-shadow:0 4px 14px rgba(13,148,136,.3)}
+.btn-teal:hover{box-shadow:0 6px 20px rgba(13,148,136,.4);transform:translateY(-1px)}
+.btn-amber{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.btn-amber:hover{transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#4f46e5;border:2px solid #4f46e5}
+.btn-outline:hover{background:#eef2ff}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-block{width:100%;justify-content:center;border-radius:11px;padding:13px}
+
+/* ─── Badges ───────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.b-green{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.b-gray{background:#f8fafc;color:#475569;border:1px solid #e2e8f0}
+.tag{display:inline-flex;padding:4px 10px;border-radius:7px;font-size:11px;font-weight:600;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+
+/* ════ HOME PAGE ════════════════════════════════ */
+.home{min-height:100%;display:flex;flex-direction:column;gap:15px;padding:20px 20px 28px}
+
+/* Hero */
+.hero-card{border-radius:20px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 24px rgba(79,70,229,.18)}
+.hero-inner{position:relative;padding:22px 26px;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 25%,#4f46e5 55%,#6366f1 80%,#818cf8 100%)}
+.hero-dots{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero-glow1{position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fbbf24,transparent 70%);opacity:.12;pointer-events:none}
+.hero-glow2{position:absolute;bottom:-40px;left:20%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#06b6d4,transparent 70%);opacity:.1;pointer-events:none}
+.hero-body{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-left{display:flex;align-items:center;gap:16px}
+.hero-av{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(245,158,11,.4);font-family:'Playfair Display',serif}
+.hero-open{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.25);color:#4ade80;font-size:10px;font-weight:700;margin-bottom:5px}
+.hero-name{font-size:19px;font-weight:800;color:#fff;font-family:'Playfair Display',serif;line-height:1.2;margin-bottom:3px}
+.hero-title{font-size:12px;color:#a5b4fc;font-weight:500;margin-bottom:5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta-item{display:flex;align-items:center;gap:4px;font-size:11px;color:rgba(255,255,255,.48);transition:color .15s}
+.hero-meta-item:hover{color:rgba(255,255,255,.8)}
+.hero-meta-item i{font-size:10px}
+.hero-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* Stats strip */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex-shrink:0}
+.stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.stat-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.si-indigo{background:#eef2ff;color:#4f46e5}
+.si-teal{background:#f0fdfa;color:#0d9488}
+.si-amber{background:#fffbeb;color:#d97706}
+.si-green{background:#f0fdf4;color:#16a34a}
+.stat-num{font-size:21px;font-weight:800;color:#0f172a;font-family:'Playfair Display',serif;line-height:1}
+.stat-lbl{font-size:10px;color:#94a3b8;font-weight:500;margin-top:2px}
+
+/* Nav cards */
+.nav-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nc{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;position:relative;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.nc:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.1)}
+.nc-indigo:hover{border-color:#c7d2fe;box-shadow:0 10px 32px rgba(79,70,229,.12)}
+.nc-teal:hover{border-color:#99f6e4;box-shadow:0 10px 32px rgba(13,148,136,.1)}
+.nc-amber:hover{border-color:#fde68a;box-shadow:0 10px 32px rgba(245,158,11,.1)}
+.nc-violet:hover{border-color:#ddd6fe;box-shadow:0 10px 32px rgba(124,58,237,.1)}
+.nc-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:auto;color:#fff;flex-shrink:0}
+.nc-arrow{position:absolute;top:16px;right:16px;font-size:12px;color:#cbd5e1;transition:all .2s}
+.nc:hover .nc-arrow{color:#94a3b8;transform:translate(1px,-1px)}
+.nc-body{margin-top:14px}
+.nc-title{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:5px;transition:color .15s}
+.nc-indigo:hover .nc-title{color:#4f46e5}
+.nc-teal:hover .nc-title{color:#0d9488}
+.nc-amber:hover .nc-title{color:#d97706}
+.nc-violet:hover .nc-title{color:#7c3aed}
+.nc-desc{font-size:12px;color:#64748b;line-height:1.5;margin-bottom:10px}
+.nc-chip{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid}
+
+/* ════ INNER PAGES ══════════════════════════════ */
+.page-wrap{max-width:980px;margin:0 auto;padding:26px 22px}
+.page-hd{margin-bottom:28px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8;margin-bottom:10px;padding:0;cursor:pointer;transition:color .15s}
+.back-btn:hover{color:#64748b}
+.page-title{font-size:26px;font-weight:800;color:#0f172a;margin-bottom:4px;font-family:'Playfair Display',serif}
+.page-sub{font-size:13px;color:#64748b}
+.sec-hd{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.sec-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sec-title{font-size:16px;font-weight:700;color:#0f172a}
+.divider{height:1px;background:linear-gradient(90deg,#e2e8f0,transparent);margin:28px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+
+/* ── About ──────────────────────────────────── */
+.about-layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+.profile-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:14px}
+.profile-banner{height:80px;background:linear-gradient(135deg,#1e1b4b,#4f46e5,#6366f1);position:relative}
+.profile-banner-glow{position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fbbf24,transparent 70%);opacity:.2}
+.profile-av-wrap{position:relative;height:0}
+.profile-av{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;position:relative;top:-29px;left:20px;box-shadow:0 4px 12px rgba(245,158,11,.3);font-family:'Playfair Display',serif}
+.profile-body{padding:36px 18px 20px}
+.profile-name{font-size:16px;font-weight:800;color:#0f172a;margin-bottom:2px;font-family:'Playfair Display',serif}
+.profile-role{font-size:11px;color:#4f46e5;font-weight:600;margin-bottom:12px}
+.profile-bio{font-size:12px;color:#475569;line-height:1.7;margin-bottom:16px}
+.pinfo{display:flex;align-items:center;gap:8px;font-size:11px;color:#475569;margin-bottom:6px}
+.pinfo i{width:13px;color:#94a3b8;text-align:center}
+.pinfo a{color:#4f46e5}
+.pinfo a:hover{text-decoration:underline}
+.profile-actions{display:flex;gap:8px;padding-top:16px;border-top:1px solid #f1f5f9;margin-top:16px}
+.lang-item{margin-bottom:13px}
+.lang-item:last-child{margin-bottom:0}
+.lang-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lang-name{font-size:12px;font-weight:600;color:#0f172a}
+.lang-lv{font-size:10px;color:#94a3b8}
+.lang-bg{height:5px;background:#f1f5f9;border-radius:5px;overflow:hidden}
+.lang-bar{height:100%;background:linear-gradient(90deg,#4f46e5,#818cf8);border-radius:5px;width:0;transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+.about-right{display:flex;flex-direction:column;gap:16px}
+.edu-item{display:flex;gap:14px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #f1f5f9;margin-bottom:9px}
+.edu-item:last-child{margin-bottom:0}
+.edu-emoji{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.edu-deg{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:2px}
+.edu-field{font-size:11px;color:#4f46e5;font-weight:600;margin-bottom:3px}
+.edu-period{font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skill-group-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#64748b;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.skill-group-title i{font-size:11px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}
+.honor-item{display:flex;gap:12px;padding:12px;border-radius:11px;background:#fffbeb;border:1px solid #fde68a;margin-bottom:9px;align-items:flex-start}
+.honor-item:last-child{margin-bottom:0}
+.honor-emo{font-size:18px;flex-shrink:0;margin-top:1px}
+.honor-title{font-size:12px;font-weight:700;color:#0f172a;margin-bottom:2px}
+.honor-detail{font-size:11px;color:#92400e}
+
+/* ── Experience ─────────────────────────────── */
+.exp-tabs{display:flex;gap:4px;padding:4px;background:#f1f5f9;border-radius:11px;width:fit-content;margin-bottom:22px}
+.tab-btn{padding:7px 18px;border-radius:8px;font-size:12px;font-weight:600;color:#64748b;transition:all .15s;cursor:pointer}
+.tab-btn.active{background:#fff;color:#0f172a;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:'';position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,#4f46e5,#a5b4fc,#e2e8f0);border-radius:2px}
+.exp-item{position:relative;margin-bottom:10px}
+.exp-dot{position:absolute;left:-21px;top:16px;width:11px;height:11px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px #e2e8f0;z-index:1}
+.exp-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.exp-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.exp-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;cursor:pointer;transition:background .15s;user-select:none}
+.exp-head:hover{background:#fafbff}
+.exp-title{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:2px}
+.exp-org{font-size:11px;font-weight:600;margin-bottom:2px}
+.exp-period{font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px}
+.exp-chevron{color:#cbd5e1;transition:transform .25s;flex-shrink:0;font-size:12px}
+.exp-item.open .exp-chevron{transform:rotate(180deg)}
+.exp-body{overflow:hidden;max-height:0;transition:max-height .38s cubic-bezier(.4,0,.2,1)}
+.exp-item.open .exp-body{max-height:600px}
+.exp-pts{padding:0 18px 16px;border-top:1px solid #f1f5f9}
+.exp-pt{display:flex;gap:8px;font-size:12px;color:#475569;line-height:1.6;padding-top:8px}
+.exp-pt::before{content:'';width:5px;height:5px;border-radius:50%;background:#4f46e5;flex-shrink:0;margin-top:8px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.cert-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;transition:all .18s;display:flex;gap:12px;align-items:flex-start}
+.cert-card:hover{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.08);transform:translateY(-1px)}
+.cert-ic{width:34px;height:34px;border-radius:9px;background:#eef2ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.cert-name{font-size:12px;font-weight:600;color:#0f172a;margin-bottom:2px;line-height:1.4}
+.cert-iss{font-size:10px;color:#94a3b8;margin-bottom:4px}
+
+/* ── Skills ─────────────────────────────────── */
+.skills-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.skill-cat-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.skill-cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.skill-cat-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.skill-cat-name{font-size:13px;font-weight:700;color:#0f172a}
+.award-card{background:#fff;border:1px solid #fde68a;border-radius:13px;padding:16px;display:flex;align-items:center;gap:14px;transition:all .2s;margin-bottom:10px}
+.award-card:hover{box-shadow:0 4px 18px rgba(245,158,11,.15);transform:translateY(-1px)}
+.award-card:last-child{margin-bottom:0}
+.award-emo{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.award-title{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:2px}
+.award-org{font-size:11px;color:#d97706;font-weight:600}
+
+/* ── Contact ────────────────────────────────── */
+.contact-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:10px}
+.cc-card{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:16px;display:flex;gap:13px;align-items:center;transition:all .15s}
+.cc-card:hover{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.07)}
+.cc-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cci-indigo{background:#eef2ff;color:#4f46e5}
+.cci-teal{background:#f0fdfa;color:#0d9488}
+.cci-green{background:#f0fdf4;color:#16a34a}
+.cci-violet{background:#f5f3ff;color:#7c3aed}
+.cci-amber{background:#fffbeb;color:#d97706}
+.cc-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px}
+.cc-val{font-size:13px;font-weight:600;color:#0f172a}
+.cc-val a{color:#4f46e5}
+.cc-val a:hover{text-decoration:underline}
+.form-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-label{font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.form-input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid #e2e8f0;font-size:13px;outline:none;transition:all .15s;color:#0f172a;background:#f8fafc}
+.form-input:focus{border-color:#4f46e5;background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.form-input.err{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.08)}
+textarea.form-input{resize:vertical;min-height:90px}
+.form-err{font-size:10px;color:#ef4444;min-height:14px;margin-top:2px}
+.form-success{display:none;padding:14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;font-size:13px;font-weight:500;align-items:center;gap:8px;margin-top:12px}
+.form-success.show{display:flex}
+
+/* ─── Responsive ───────────────────────────────── */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .mob-header{display:flex}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .about-layout{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .skills-page-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .page-wrap{padding:16px}
+  .home{padding:14px;gap:10px}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .nav-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn{justify-content:center;width:100%}
+  .stats-strip{grid-template-columns:1fr 1fr}
+}
+
+/* ════ OVERVIEW CARDS ═══════════════════════════ */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ov-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:14px}
+.ov-card-full{grid-column:1/-1}
+.ov-card-header{display:flex;align-items:center;gap:12px}
+.ov-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;flex-shrink:0}
+.ov-hd-text{flex:1;min-width:0}
+.ov-title{font-size:14px;font-weight:700;color:#0f172a;line-height:1.2}
+.ov-sub{font-size:11px;color:#94a3b8;font-weight:500}
+.ov-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#4f46e5;padding:5px 12px;border-radius:20px;background:#eef2ff;border:1px solid #c7d2fe;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.ov-link:hover{background:#e0e7ff;transform:translateX(2px)}
+/* Summary */
+.ov-para{font-size:12.5px;color:#475569;line-height:1.75}
+.ov-para strong{color:#0f172a}
+.ov-highlights{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.ov-hl{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#374151;line-height:1.55;padding:8px 10px;border-radius:9px;background:#f8fafc;border:1px solid #f1f5f9}
+.ov-hl i{flex-shrink:0;margin-top:2px;font-size:12px}
+/* Education */
+.ov-edu-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;background:#f8fafc;border:1px solid #f1f5f9}
+.ov-edu-badge{padding:4px 11px;border-radius:7px;font-size:11px;font-weight:800;flex-shrink:0;letter-spacing:.02em}
+.ov-edu-deg{font-size:12px;font-weight:700;color:#0f172a;line-height:1.3;margin-bottom:2px}
+.ov-edu-field{font-size:10px;color:#94a3b8;font-weight:500}
+.ov-lang-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;border-top:1px solid #f1f5f9}
+.ov-lang-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600;background:#f8fafc;border:1px solid #e2e8f0;color:#475569}
+/* Skills */
+.ov-skill-group{display:flex;flex-direction:column;gap:6px}
+.ov-skill-label{font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.ov-cert-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid #f1f5f9}
+.ov-cert-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:10.5px;font-weight:600;background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.ov-cert-pill i{font-size:9px;color:#f59e0b}
+/* Experience */
+.ov-exp-list{display:flex;flex-direction:column}
+.ov-exp-row{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #f1f5f9}
+.ov-exp-row:first-child{padding-top:0}
+.ov-exp-row:last-child{border-bottom:none;padding-bottom:0}
+.ov-exp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ov-exp-info{flex:1;min-width:0}
+.ov-exp-role{font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ov-exp-org{font-size:10.5px;font-weight:600;margin-bottom:4px}
+.ov-exp-desc{font-size:11px;color:#64748b;line-height:1.6}
+@media(max-width:768px){
+  .ov-grid{grid-template-columns:1fr}
+  .ov-card-full{grid-column:1}
+  .ov-highlights{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-av">SH</div>
+      <div>
+        <div class="sb-name">Saraj Hameed</div>
+        <div class="sb-role">PM Specialist</div>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav">
+      <button class="nav-btn active" data-page="home"><i class="fa-solid fa-house"></i>Overview</button>
+      <button class="nav-btn" data-page="about"><i class="fa-solid fa-circle-user"></i>About</button>
+      <button class="nav-btn" data-page="experience"><i class="fa-solid fa-briefcase"></i>Experience</button>
+      <button class="nav-btn" data-page="skills"><i class="fa-solid fa-bolt"></i>Skills</button>
+      <button class="nav-btn" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</button>
+    </nav>
+    <div class="sb-foot">
+      <div class="avail-pill"><span class="avail-dot"></span>Open to Opportunities</div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <!-- Mobile header -->
+    <header class="mob-header">
+      <button class="icon-btn" id="mob-open"><i class="fa-solid fa-bars"></i></button>
+      <span class="mob-title" id="mob-title">Overview</span>
+      <div style="width:36px"></div>
+    </header>
+
+    <div class="page-area">
+
+      <!-- ══ HOME PAGE ════════════════════════════ -->
+      <div class="page-frame active" id="page-home">
+        <div class="home">
+          <!-- Hero -->
+          <div class="hero-card">
+            <div class="hero-inner">
+              <div class="hero-dots"></div>
+              <div class="hero-glow1"></div>
+              <div class="hero-glow2"></div>
+              <div class="hero-body">
+                <div class="hero-left">
+                  <div class="hero-av">SH</div>
+                  <div>
+                    <div class="hero-open"><span class="avail-dot" style="margin-right:2px"></span>Open to Opportunities</div>
+                    <div class="hero-name">Saraj Hameed</div>
+                    <div class="hero-title">Project &amp; Case Management Specialist</div>
+                    <div class="hero-meta">
+                      <span class="hero-meta-item"><i class="fa-solid fa-location-dot"></i>Clarkston, GA</span>
+                      <a href="mailto:sarajhameed@hotmail.com" class="hero-meta-item"><i class="fa-solid fa-envelope"></i>sarajhameed@hotmail.com</a>
+                      <a href="tel:4045387731" class="hero-meta-item"><i class="fa-solid fa-phone"></i>404-538-7731</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="hero-actions">
+                  <a href="mailto:sarajhameed@hotmail.com" class="btn btn-amber"><i class="fa-solid fa-envelope"></i>Email Me</a>
+                  <a href="https://www.linkedin.com/in/saraj-hameed-hameed-8964b8aa/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-strip">
+            <div class="stat-card"><div class="stat-ic si-indigo"><i class="fa-solid fa-chart-line"></i></div><div><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div></div>
+            <div class="stat-card"><div class="stat-ic si-teal"><i class="fa-solid fa-building"></i></div><div><div class="stat-num">11</div><div class="stat-lbl">Organizations</div></div></div>
+            <div class="stat-card"><div class="stat-ic si-amber"><i class="fa-solid fa-certificate"></i></div><div><div class="stat-num">8</div><div class="stat-lbl">Certifications</div></div></div>
+            <div class="stat-card"><div class="stat-ic si-green"><i class="fa-solid fa-award"></i></div><div><div class="stat-num">2</div><div class="stat-lbl">Awards Received</div></div></div>
+          </div>
+
+          <!-- Overview Grid -->
+          <div class="ov-grid">
+
+            <!-- ① Professional Summary (full width) -->
+            <div class="ov-card ov-card-full">
+              <div class="ov-card-header">
+                <div class="ov-ic" style="background:linear-gradient(135deg,#4f46e5,#6366f1)"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="ov-hd-text">
+                  <div class="ov-title">Professional Summary</div>
+                  <div class="ov-sub">Project &amp; Case Management Specialist · Clarkston, GA</div>
+                </div>
+                <button class="ov-link" data-page="about">Full Profile <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <p class="ov-para">Dedicated professional with <strong>15+ years</strong> spanning international development, USAID-funded program management, and immigrant &amp; refugee social services in the United States. Expert in coordinating complex multi-stakeholder programs, navigating compliance requirements, and delivering culturally responsive support that creates measurable, on-the-ground impact across diverse communities.</p>
+              <div class="ov-highlights">
+                <div class="ov-hl"><i class="fa-solid fa-circle-check" style="color:#4f46e5"></i>Led large-scale USAID &amp; World Bank programs across multiple regions and provinces</div>
+                <div class="ov-hl"><i class="fa-solid fa-circle-check" style="color:#4f46e5"></i>Trilingual communicator — English, Dari/Farsi (native) &amp; Pashto (proficient)</div>
+                <div class="ov-hl"><i class="fa-solid fa-circle-check" style="color:#4f46e5"></i>Proven expertise in grant management, stakeholder engagement &amp; cross-cultural coordination</div>
+                <div class="ov-hl"><i class="fa-solid fa-circle-check" style="color:#4f46e5"></i>Currently serving immigrant &amp; refugee communities in Georgia as an active Case Manager</div>
+              </div>
+            </div>
+
+            <!-- ② Education -->
+            <div class="ov-card">
+              <div class="ov-card-header">
+                <div class="ov-ic" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="ov-hd-text">
+                  <div class="ov-title">Education</div>
+                  <div class="ov-sub">Business &amp; Management</div>
+                </div>
+                <button class="ov-link" data-page="about">View <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="ov-edu-item">
+                <div class="ov-edu-badge" style="background:#eef2ff;color:#4f46e5">M.B.A.</div>
+                <div>
+                  <div class="ov-edu-deg">Master of Business Administration</div>
+                  <div class="ov-edu-field">Management · Mar 2021 – Dec 2022</div>
+                </div>
+              </div>
+              <div class="ov-edu-item">
+                <div class="ov-edu-badge" style="background:#f0fdfa;color:#0d9488">B.B.A.</div>
+                <div>
+                  <div class="ov-edu-deg">Bachelor of Business Administration</div>
+                  <div class="ov-edu-field">Finance · Apr 2013 – Dec 2017</div>
+                </div>
+              </div>
+              <div class="ov-lang-row">
+                <span class="ov-lang-pill">🇺🇸 English · Fluent</span>
+                <span class="ov-lang-pill">🇦🇫 Dari / Farsi · Native</span>
+                <span class="ov-lang-pill">🇦🇫 Pashto · Proficient</span>
+              </div>
+            </div>
+
+            <!-- ③ Skills & Certifications -->
+            <div class="ov-card">
+              <div class="ov-card-header">
+                <div class="ov-ic" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"><i class="fa-solid fa-bolt"></i></div>
+                <div class="ov-hd-text">
+                  <div class="ov-title">Skills &amp; Certifications</div>
+                  <div class="ov-sub">4 Skill Categories · 8 Credentials</div>
+                </div>
+                <button class="ov-link" data-page="skills">View All <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="ov-skill-group">
+                <div class="ov-skill-label" style="color:#4f46e5"><i class="fa-solid fa-diagram-project"></i> Project Management</div>
+                <div class="skill-tags"><span class="tag">Program Planning</span><span class="tag">Risk Management</span><span class="tag">Agile / Scrum</span><span class="tag">Budget Management</span></div>
+              </div>
+              <div class="ov-skill-group">
+                <div class="ov-skill-label" style="color:#0d9488"><i class="fa-solid fa-hands-helping"></i> Case Management</div>
+                <div class="skill-tags"><span class="tag">Client Intake</span><span class="tag">Benefits Navigation</span><span class="tag">Crisis Intervention</span><span class="tag">Community Outreach</span></div>
+              </div>
+              <div class="ov-skill-group">
+                <div class="ov-skill-label" style="color:#7c3aed"><i class="fa-solid fa-users"></i> Leadership</div>
+                <div class="skill-tags"><span class="tag">Team Building</span><span class="tag">Cross-cultural Comms</span><span class="tag">Negotiation</span></div>
+              </div>
+              <div class="ov-cert-row">
+                <span class="ov-cert-pill"><i class="fa-solid fa-certificate"></i>Google Project Management</span>
+                <span class="ov-cert-pill"><i class="fa-solid fa-certificate"></i>Agile PM · Udemy</span>
+                <span class="ov-cert-pill"><i class="fa-solid fa-certificate"></i>Digital Marketing · Google</span>
+                <span class="ov-cert-pill"><i class="fa-solid fa-certificate"></i>Data Foundations · Google</span>
+              </div>
+            </div>
+
+            <!-- ④ Experience (full width) -->
+            <div class="ov-card ov-card-full">
+              <div class="ov-card-header">
+                <div class="ov-ic" style="background:linear-gradient(135deg,#0d9488,#14b8a6)"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="ov-hd-text">
+                  <div class="ov-title">Experience Highlights</div>
+                  <div class="ov-sub">11 Organizations · 15+ Years in International Development &amp; Social Services</div>
+                </div>
+                <button class="ov-link" data-page="experience">Full Timeline <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="ov-exp-list">
+                <div class="ov-exp-row">
+                  <div class="ov-exp-dot" style="background:#4f46e5;box-shadow:0 0 0 3px #4f46e520"></div>
+                  <div class="ov-exp-info">
+                    <div class="ov-exp-role">Case Manager <span class="badge b-green" style="font-size:9px">Active</span></div>
+                    <div class="ov-exp-org" style="color:#4f46e5">Ethaar.Inc &nbsp;·&nbsp; Feb 2025 – Present &nbsp;·&nbsp; Clarkston, GA</div>
+                    <div class="ov-exp-desc">Provides direct support to immigrant &amp; refugee clients — individualized service plans, benefits navigation (SNAP, Medicaid, WIC), ESL referrals, and coordination with partner organizations and healthcare providers.</div>
+                  </div>
+                </div>
+                <div class="ov-exp-row">
+                  <div class="ov-exp-dot" style="background:#16a34a;box-shadow:0 0 0 3px #16a34a20"></div>
+                  <div class="ov-exp-info">
+                    <div class="ov-exp-role">Activity Manager</div>
+                    <div class="ov-exp-org" style="color:#16a34a">Blumont Global Development – USAID &nbsp;·&nbsp; Apr 2018 – Jul 2022 &nbsp;·&nbsp; International</div>
+                    <div class="ov-exp-desc">Led large-scale USAID-funded activities across multiple regions — comprehensive activity planning, stakeholder engagement, event logistics, risk management, budget administration, and regulatory compliance.</div>
+                  </div>
+                </div>
+                <div class="ov-exp-row">
+                  <div class="ov-exp-dot" style="background:#7c3aed;box-shadow:0 0 0 3px #7c3aed20"></div>
+                  <div class="ov-exp-info">
+                    <div class="ov-exp-role">Provincial Internship &amp; Apprenticeship Coordinator</div>
+                    <div class="ov-exp-org" style="color:#7c3aed">Development Alternative Inc. – USAID &nbsp;·&nbsp; May 2016 – Mar 2018 &nbsp;·&nbsp; Afghanistan</div>
+                    <div class="ov-exp-desc">Oversaw multi-province USAID workforce development programs — coordinated institutional partnerships, managed recruitment pipelines, monitored compliance, and tracked program outcomes across provinces.</div>
+                  </div>
+                </div>
+                <div class="ov-exp-row">
+                  <div class="ov-exp-dot" style="background:#dc2626;box-shadow:0 0 0 3px #dc262620"></div>
+                  <div class="ov-exp-info">
+                    <div class="ov-exp-role">Project Manager</div>
+                    <div class="ov-exp-org" style="color:#dc2626">World Bank – Community Livestock &amp; Agriculture Project &nbsp;·&nbsp; 2015 – 2016 &nbsp;·&nbsp; Afghanistan</div>
+                    <div class="ov-exp-desc">Led World Bank-funded poultry development projects — managed stakeholder coordination, resource allocation, budgeting, and produced comprehensive reporting for senior stakeholders and funders.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ABOUT PAGE ════════════════════════════ -->
+      <div class="page-frame" id="page-about">
+        <div class="page-wrap">
+          <div class="page-hd">
+            <button class="back-btn" data-page="home"><i class="fa-solid fa-arrow-left"></i> Overview</button>
+            <div class="page-title">About Me</div>
+            <div class="page-sub">Background, education, languages &amp; skills</div>
+          </div>
+          <div class="about-layout">
+            <!-- Left col -->
+            <div>
+              <div class="profile-card">
+                <div class="profile-banner"><div class="profile-banner-glow"></div></div>
+                <div class="profile-av-wrap"><div class="profile-av">SH</div></div>
+                <div class="profile-body">
+                  <div class="profile-name">Saraj Hameed</div>
+                  <div class="profile-role">Project &amp; Case Management Specialist</div>
+                  <p class="profile-bio">Dedicated professional with 15+ years spanning international development, USAID-funded program management, and immigrant &amp; refugee social services. Expert in coordinating complex programs, managing stakeholder relationships, and delivering culturally responsive support that creates measurable impact.</p>
+                  <div class="pinfo"><i class="fa-solid fa-location-dot"></i>Clarkston, GA, USA</div>
+                  <div class="pinfo"><i class="fa-solid fa-envelope"></i><a href="mailto:sarajhameed@hotmail.com">sarajhameed@hotmail.com</a></div>
+                  <div class="pinfo"><i class="fa-solid fa-phone"></i><a href="tel:4045387731">404-538-7731</a></div>
+                  <div class="pinfo"><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/saraj-hameed-hameed-8964b8aa/" target="_blank" rel="noopener noreferrer">linkedin.com/in/saraj-hameed</a></div>
+                  <div class="profile-actions">
+                    <a href="mailto:sarajhameed@hotmail.com" class="btn btn-indigo btn-sm" style="flex:1;justify-content:center"><i class="fa-solid fa-envelope"></i>Email</a>
+                    <a href="https://www.linkedin.com/in/saraj-hameed-hameed-8964b8aa/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="flex:1;justify-content:center"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Languages -->
+              <div class="card">
+                <div class="sec-hd" style="margin-bottom:14px">
+                  <div class="sec-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-language"></i></div>
+                  <div class="sec-title">Languages</div>
+                </div>
+                <div class="lang-item">
+                  <div class="lang-row"><span class="lang-name">English</span><span class="lang-lv">Fluent</span></div>
+                  <div class="lang-bg"><div class="lang-bar" data-w="100"></div></div>
+                </div>
+                <div class="lang-item">
+                  <div class="lang-row"><span class="lang-name">Dari / Farsi</span><span class="lang-lv">Native</span></div>
+                  <div class="lang-bg"><div class="lang-bar" data-w="100"></div></div>
+                </div>
+                <div class="lang-item">
+                  <div class="lang-row"><span class="lang-name">Pashto</span><span class="lang-lv">Proficient</span></div>
+                  <div class="lang-bg"><div class="lang-bar" data-w="85"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right col -->
+            <div class="about-right">
+              <!-- Education -->
+              <div class="card">
+                <div class="sec-hd">
+                  <div class="sec-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-graduation-cap"></i></div>
+                  <div class="sec-title">Education</div>
+                </div>
+                <div class="edu-item">
+                  <div class="edu-emoji">🎓</div>
+                  <div>
+                    <div class="edu-deg">Master of Business Administration (M.B.A.)</div>
+                    <div class="edu-field">Management</div>
+                    <div class="edu-period"><i class="fa-solid fa-calendar" style="font-size:9px"></i>Mar 2021 – Dec 2022</div>
+                  </div>
+                </div>
+                <div class="edu-item">
+                  <div class="edu-emoji">📚</div>
+                  <div>
+                    <div class="edu-deg">Bachelor of Business Administration (B.B.A.)</div>
+                    <div class="edu-field">Finance</div>
+                    <div class="edu-period"><i class="fa-solid fa-calendar" style="font-size:9px"></i>Apr 2013 – Dec 2017</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Core Competencies -->
+              <div class="card">
+                <div class="sec-hd">
+                  <div class="sec-ic" style="background:#fffbeb;color:#d97706"><i class="fa-solid fa-bolt"></i></div>
+                  <div class="sec-title">Core Competencies</div>
+                </div>
+                <div class="skills-grid">
+                  <div>
+                    <div class="skill-group-title" style="color:#4f46e5"><i class="fa-solid fa-diagram-project"></i>Project Management</div>
+                    <div class="skill-tags">
+                      <span class="tag">Program Planning</span><span class="tag">Stakeholder Engagement</span><span class="tag">Risk Management</span><span class="tag">Budget Management</span><span class="tag">Agile / Scrum</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="skill-group-title" style="color:#0d9488"><i class="fa-solid fa-hands-helping"></i>Case Management</div>
+                    <div class="skill-tags">
+                      <span class="tag">Client Intake</span><span class="tag">Service Planning</span><span class="tag">Benefits Navigation</span><span class="tag">Community Outreach</span><span class="tag">Crisis Intervention</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="skill-group-title" style="color:#0284c7"><i class="fa-solid fa-laptop-code"></i>Technical</div>
+                    <div class="skill-tags">
+                      <span class="tag">Microsoft Office Suite</span><span class="tag">CRM Systems</span><span class="tag">Data Management</span><span class="tag">Digital Marketing</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="skill-group-title" style="color:#7c3aed"><i class="fa-solid fa-users"></i>Leadership</div>
+                    <div class="skill-tags">
+                      <span class="tag">Team Building</span><span class="tag">Cross-cultural Communication</span><span class="tag">Problem Solving</span><span class="tag">Negotiation</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Volunteer -->
+              <div class="card">
+                <div class="sec-hd">
+                  <div class="sec-ic" style="background:#fff1f2;color:#e11d48"><i class="fa-solid fa-heart"></i></div>
+                  <div class="sec-title">Volunteer Work</div>
+                </div>
+                <div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:11px;background:#fff1f2;border:1px solid #fecdd3">
+                  <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#fee2e2,#fecaca);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏠</div>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:2px">Social Mobilization Volunteer</div>
+                    <div style="font-size:11px;color:#e11d48;font-weight:600;margin-bottom:4px">Habitat for Humanity</div>
+                    <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#64748b"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block"></span>June 2023 – Present</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EXPERIENCE PAGE ════════════════════════ -->
+      <div class="page-frame" id="page-experience">
+        <div class="page-wrap">
+          <div class="page-hd">
+            <button class="back-btn" data-page="home"><i class="fa-solid fa-arrow-left"></i> Overview</button>
+            <div class="page-title">Experience</div>
+            <div class="page-sub">Career history across 11 organizations · 15+ years</div>
+          </div>
+
+          <div class="exp-tabs">
+            <button class="tab-btn active" data-tab="work" id="tab-work">Work History</button>
+            <button class="tab-btn" data-tab="certs" id="tab-certs">Certifications</button>
+          </div>
+
+          <!-- Work tab -->
+          <div id="tab-content-work">
+            <div class="timeline">
+
+              <div class="exp-item" id="exp-1">
+                <div class="exp-dot" style="background:#4f46e5;box-shadow:0 0 0 3px #4f46e520"></div>
+                <div class="exp-card" style="border-left:3px solid #4f46e5">
+                  <div class="exp-head" onclick="toggleExp('exp-1')">
+                    <div style="flex:1;min-width:0">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+                        <span class="exp-title">Case Manager</span>
+                        <span class="badge b-green" style="font-size:9px"><i class="fa-solid fa-circle" style="font-size:7px"></i>Active</span>
+                      </div>
+                      <div class="exp-org" style="color:#4f46e5">Ethaar.Inc</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Feb 2025 – Present · Clarkston, GA</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#4f46e515;color:#4f46e5;white-space:nowrap">Feb 2025</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Provide direct support to immigrant and refugee clients adjusting to life in the United States</li>
+                      <li class="exp-pt">Conduct client intakes and assess needs for housing, employment, transportation, education, and healthcare</li>
+                      <li class="exp-pt">Create individualized service plans based on each client's goals and challenges</li>
+                      <li class="exp-pt">Help clients apply for SNAP, Medicaid, WIC, EBT, and childcare assistance</li>
+                      <li class="exp-pt">Connect clients to ESL classes, job training programs, and mental health services</li>
+                      <li class="exp-pt">Coordinate with partner organizations, schools, clinics, and legal service providers</li>
+                      <li class="exp-pt">Facilitate cultural orientation, financial literacy, and employment workshops</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-2">
+                <div class="exp-dot" style="background:#f59e0b;box-shadow:0 0 0 3px #f59e0b20"></div>
+                <div class="exp-card" style="border-left:3px solid #f59e0b">
+                  <div class="exp-head" onclick="toggleExp('exp-2')">
+                    <div style="flex:1;min-width:0">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+                        <span class="exp-title">Retail Sales Associate</span>
+                        <span class="badge b-green" style="font-size:9px"><i class="fa-solid fa-circle" style="font-size:7px"></i>Active</span>
+                      </div>
+                      <div class="exp-org" style="color:#f59e0b">Amazon</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Aug 2023 – Present · Atlanta, GA</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#f59e0b15;color:#f59e0b;white-space:nowrap">Aug 2023</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Provided excellent customer service, addressing inquiries and ensuring high satisfaction</li>
+                      <li class="exp-pt">Managed merchandising — stocking, organizing, and displaying products per guidelines</li>
+                      <li class="exp-pt">Maintained store cleanliness and handled administrative and cash-handling procedures</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-3">
+                <div class="exp-dot" style="background:#0891b2;box-shadow:0 0 0 3px #0891b220"></div>
+                <div class="exp-card" style="border-left:3px solid #0891b2">
+                  <div class="exp-head" onclick="toggleExp('exp-3')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Document Processor</span>
+                      <div class="exp-org" style="color:#0891b2">Docufree Corporation</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Nov 2022 – Feb 2023 · Remote</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#0891b215;color:#0891b2;white-space:nowrap">Nov 2022</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Received, reviewed, and processed incoming documents ensuring accuracy and compliance</li>
+                      <li class="exp-pt">Conducted data entry and verification to input information into digital systems</li>
+                      <li class="exp-pt">Handled document scanning, imaging, retrieval, and archiving per established protocols</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-4">
+                <div class="exp-dot" style="background:#16a34a;box-shadow:0 0 0 3px #16a34a20"></div>
+                <div class="exp-card" style="border-left:3px solid #16a34a">
+                  <div class="exp-head" onclick="toggleExp('exp-4')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Activity Manager</span>
+                      <div class="exp-org" style="color:#16a34a">Blumont Global Development – USAID</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Apr 2018 – Jul 2022 · International</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#16a34a15;color:#16a34a;white-space:nowrap">Apr 2018</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Developed and coordinated comprehensive activity plans aligned with organizational goals</li>
+                      <li class="exp-pt">Managed large-scale events — logistics, staffing, participant engagement, and budgeting</li>
+                      <li class="exp-pt">Supervised staff, conducted risk management, and ensured regulatory compliance</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-5">
+                <div class="exp-dot" style="background:#7c3aed;box-shadow:0 0 0 3px #7c3aed20"></div>
+                <div class="exp-card" style="border-left:3px solid #7c3aed">
+                  <div class="exp-head" onclick="toggleExp('exp-5')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Provincial Internship &amp; Apprenticeship Coordinator</span>
+                      <div class="exp-org" style="color:#7c3aed">Development Alternative Incorporation – USAID</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>May 2016 – Mar 2018 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#7c3aed15;color:#7c3aed;white-space:nowrap">May 2016</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Oversaw provincial internship and apprenticeship programs across multiple regions</li>
+                      <li class="exp-pt">Coordinated partnerships and facilitated recruitment and selection processes</li>
+                      <li class="exp-pt">Monitored program progress and ensured compliance with regulatory requirements</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-6">
+                <div class="exp-dot" style="background:#dc2626;box-shadow:0 0 0 3px #dc262620"></div>
+                <div class="exp-card" style="border-left:3px solid #dc2626">
+                  <div class="exp-head" onclick="toggleExp('exp-6')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Project Manager</span>
+                      <div class="exp-org" style="color:#dc2626">World Bank – Community Livestock &amp; Agriculture Project</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>2015 – 2016 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#dc262615;color:#dc2626;white-space:nowrap">2015</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Led World Bank-funded poultry development projects across regions</li>
+                      <li class="exp-pt">Managed stakeholder coordination, budgeting, and resource allocation</li>
+                      <li class="exp-pt">Prepared comprehensive reports and program documentation for key stakeholders</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-7">
+                <div class="exp-dot" style="background:#db2777;box-shadow:0 0 0 3px #db277720"></div>
+                <div class="exp-card" style="border-left:3px solid #db2777">
+                  <div class="exp-head" onclick="toggleExp('exp-7')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Field Support Assistant – Grant Development</span>
+                      <div class="exp-org" style="color:#db2777">IOM – USAID / Community Cohesion Initiative</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Aug 2014 – Aug 2015 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#db277715;color:#db2777;white-space:nowrap">Aug 2014</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Conducted grant research and identified funding opportunities aligned with objectives</li>
+                      <li class="exp-pt">Assisted in preparing and submitting grant applications ensuring guideline compliance</li>
+                      <li class="exp-pt">Built and maintained positive relationships with funders and donors</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-8">
+                <div class="exp-dot" style="background:#1d4ed8;box-shadow:0 0 0 3px #1d4ed820"></div>
+                <div class="exp-card" style="border-left:3px solid #1d4ed8">
+                  <div class="exp-head" onclick="toggleExp('exp-8')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Activity Manager</span>
+                      <div class="exp-org" style="color:#1d4ed8">IRD – USAID / Afghan Civilian Assistance Program II</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Jun 2012 – Aug 2014 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#1d4ed815;color:#1d4ed8;white-space:nowrap">Jun 2012</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Developed, planned, and executed diverse activities tailored to target audiences</li>
+                      <li class="exp-pt">Managed and allocated resources: budget, materials, and personnel</li>
+                      <li class="exp-pt">Evaluated activity impact and prepared comprehensive reports and recommendations</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-9">
+                <div class="exp-dot" style="background:#0e7490;box-shadow:0 0 0 3px #0e749020"></div>
+                <div class="exp-card" style="border-left:3px solid #0e7490">
+                  <div class="exp-head" onclick="toggleExp('exp-9')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Regional Program Manager</span>
+                      <div class="exp-org" style="color:#0e7490">CNFA – USAID / Afghan Farm Service Alliance</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>May 2011 – May 2012 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#0e749015;color:#0e7490;white-space:nowrap">May 2011</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Developed strategic plans for program implementation within the assigned region</li>
+                      <li class="exp-pt">Oversaw day-to-day operations, ensuring adherence to timelines, budgets, and quality</li>
+                      <li class="exp-pt">Cultivated stakeholder relationships and prepared regular impact reports</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-10">
+                <div class="exp-dot" style="background:#0891b2;box-shadow:0 0 0 3px #0891b220"></div>
+                <div class="exp-card" style="border-left:3px solid #0891b2">
+                  <div class="exp-head" onclick="toggleExp('exp-10')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">Data Management Officer</span>
+                      <div class="exp-org" style="color:#0891b2">International Rescue Committee</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Feb 2011 – May 2011 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#0891b215;color:#0891b2;white-space:nowrap">Feb 2011</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Designed and implemented data collection methodologies ensuring regulatory compliance</li>
+                      <li class="exp-pt">Maintained data quality standards and ensured data integrity across systems</li>
+                      <li class="exp-pt">Provided data analysis and reporting support using visualization tools</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-item" id="exp-11">
+                <div class="exp-dot" style="background:#64748b;box-shadow:0 0 0 3px #64748b20"></div>
+                <div class="exp-card" style="border-left:3px solid #64748b">
+                  <div class="exp-head" onclick="toggleExp('exp-11')">
+                    <div style="flex:1;min-width:0">
+                      <span class="exp-title">District Stabilization Officer</span>
+                      <div class="exp-org" style="color:#64748b">DAI – USAID / Local Government &amp; Community Development</div>
+                      <div class="exp-period"><i class="fa-regular fa-calendar"></i>Mar 2010 – Feb 2011 · Afghanistan</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px">
+                      <span style="padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:#64748b15;color:#64748b;white-space:nowrap">Mar 2010</span>
+                      <span class="exp-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                  </div>
+                  <div class="exp-body">
+                    <ul class="exp-pts">
+                      <li class="exp-pt">Served as primary liaison between district stabilization stakeholders</li>
+                      <li class="exp-pt">Developed strategies for promoting community stability and resilience</li>
+                      <li class="exp-pt">Engaged communities and mobilized resources to support stabilization initiatives</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /timeline -->
+          </div>
+
+          <!-- Certs tab -->
+          <div id="tab-content-certs" style="display:none">
+            <div class="cert-grid" style="margin-bottom:28px">
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Digital Marketing</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">D3NY2MB6GA94</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Foundations: Data, Data, Everywhere</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">3FT83ZRCBJ74</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Agile Project Management Delivery</div><div class="cert-iss">Udemy Business · 2023</div><span class="badge b-gray" style="font-size:9px">UC-57f77f42</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Bookkeeping Basics</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">8YYZW3SKNVRQ</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Foundations of Project Management</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">M8AJBD9F97BM</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Project Initiation: Starting a Project</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">HZRHVVZV9T7Q</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Project Planning: Putting It All Together</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">WKJX2AKKWVW4</span></div></div>
+              <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Agile Project Management</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">ZX8PPJPK397J</span></div></div>
+            </div>
+            <div class="sec-hd"><div class="sec-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-graduation-cap"></i></div><div class="sec-title">Education</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div style="background:#fff;border-radius:14px;padding:20px;border:1px solid #e2e8f0;border-top:4px solid #4f46e5">
+                <div style="font-size:28px;margin-bottom:10px">🎓</div>
+                <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;font-family:'Playfair Display',serif">Master of Business Administration (M.B.A.)</div>
+                <div style="font-size:12px;color:#4f46e5;font-weight:600;margin-bottom:8px">Management</div>
+                <div style="font-size:11px;color:#94a3b8;display:flex;align-items:center;gap:5px"><i class="fa-regular fa-calendar"></i>Mar 2021 – Dec 2022</div>
+              </div>
+              <div style="background:#fff;border-radius:14px;padding:20px;border:1px solid #e2e8f0;border-top:4px solid #0d9488">
+                <div style="font-size:28px;margin-bottom:10px">📚</div>
+                <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;font-family:'Playfair Display',serif">Bachelor of Business Administration (B.B.A.)</div>
+                <div style="font-size:12px;color:#0d9488;font-weight:600;margin-bottom:8px">Finance</div>
+                <div style="font-size:11px;color:#94a3b8;display:flex;align-items:center;gap:5px"><i class="fa-regular fa-calendar"></i>Apr 2013 – Dec 2017</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ SKILLS PAGE ════════════════════════════ -->
+      <div class="page-frame" id="page-skills">
+        <div class="page-wrap">
+          <div class="page-hd">
+            <button class="back-btn" data-page="home"><i class="fa-solid fa-arrow-left"></i> Overview</button>
+            <div class="page-title">Skills &amp; Certifications</div>
+            <div class="page-sub">Core competencies, technical tools, and credentials</div>
+          </div>
+
+          <div class="skills-page-grid">
+            <div class="skill-cat-card">
+              <div class="skill-cat-header">
+                <div class="skill-cat-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-diagram-project"></i></div>
+                <div class="skill-cat-name">Project Management</div>
+              </div>
+              <div class="skill-tags">
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Program Planning</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Stakeholder Engagement</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Risk Management</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Budget Management</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Agile / Scrum</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Grant Management</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">M&amp;E Frameworks</span>
+                <span class="tag" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">Report Writing</span>
+              </div>
+            </div>
+            <div class="skill-cat-card">
+              <div class="skill-cat-header">
+                <div class="skill-cat-ic" style="background:#f0fdfa;color:#0d9488"><i class="fa-solid fa-hands-helping"></i></div>
+                <div class="skill-cat-name">Case Management</div>
+              </div>
+              <div class="skill-tags">
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Client Intake</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Service Planning</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Benefits Navigation</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Community Outreach</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Crisis Intervention</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Cultural Competency</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Resource Coordination</span>
+                <span class="tag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Case Documentation</span>
+              </div>
+            </div>
+            <div class="skill-cat-card">
+              <div class="skill-cat-header">
+                <div class="skill-cat-ic" style="background:#f0f9ff;color:#0284c7"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="skill-cat-name">Technical Skills</div>
+              </div>
+              <div class="skill-tags">
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">Microsoft Office Suite</span>
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">CRM Systems</span>
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">Data Management</span>
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">Digital Marketing</span>
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">Database Management</span>
+                <span class="tag" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd">Project Tracking Tools</span>
+              </div>
+            </div>
+            <div class="skill-cat-card">
+              <div class="skill-cat-header">
+                <div class="skill-cat-ic" style="background:#f5f3ff;color:#7c3aed"><i class="fa-solid fa-users"></i></div>
+                <div class="skill-cat-name">Leadership</div>
+              </div>
+              <div class="skill-tags">
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Team Building</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Cross-cultural Communication</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Problem Solving</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Negotiation</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Capacity Building</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Advocacy</span>
+                <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Mentoring</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="sec-hd"><div class="sec-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-certificate"></i></div><div class="sec-title">Certifications</div></div>
+          <div class="cert-grid" style="margin-bottom:28px">
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Digital Marketing</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">D3NY2MB6GA94</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Foundations: Data, Data, Everywhere</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">3FT83ZRCBJ74</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Agile Project Management Delivery</div><div class="cert-iss">Udemy Business · 2023</div><span class="badge b-gray" style="font-size:9px">UC-57f77f42</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Bookkeeping Basics</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">8YYZW3SKNVRQ</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Foundations of Project Management</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">M8AJBD9F97BM</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Project Initiation: Starting a Project</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">HZRHVVZV9T7Q</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Project Planning: Putting It All Together</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">WKJX2AKKWVW4</span></div></div>
+            <div class="cert-card"><div class="cert-ic"><i class="fa-solid fa-certificate"></i></div><div><div class="cert-name">Agile Project Management</div><div class="cert-iss">Google / Coursera · 2023</div><span class="badge b-gray" style="font-size:9px">ZX8PPJPK397J</span></div></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="sec-hd"><div class="sec-ic" style="background:#fffbeb;color:#d97706"><i class="fa-solid fa-award"></i></div><div class="sec-title">Awards &amp; Recognition</div></div>
+          <div class="award-card">
+            <div class="award-emo">🏆</div>
+            <div><div class="award-title">Best Coordination Effort</div><div class="award-org">CNFA · Afghan Farm Service Alliance · 2011</div></div>
+          </div>
+          <div class="award-card">
+            <div class="award-emo">🏆</div>
+            <div><div class="award-title">Best Field Program Manager</div><div class="award-org">CNFA · Afghan Farm Service Alliance · 2011</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CONTACT PAGE ════════════════════════════ -->
+      <div class="page-frame" id="page-contact">
+        <div class="page-wrap">
+          <div class="page-hd">
+            <button class="back-btn" data-page="home"><i class="fa-solid fa-arrow-left"></i> Overview</button>
+            <div class="page-title">Contact</div>
+            <div class="page-sub">Open to new opportunities — let's connect</div>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-info">
+              <div class="cc-card"><div class="cc-ic cci-indigo"><i class="fa-solid fa-envelope"></i></div><div><div class="cc-lbl">Email</div><div class="cc-val"><a href="mailto:sarajhameed@hotmail.com">sarajhameed@hotmail.com</a></div></div></div>
+              <div class="cc-card"><div class="cc-ic cci-teal"><i class="fa-solid fa-phone"></i></div><div><div class="cc-lbl">Phone</div><div class="cc-val"><a href="tel:4045387731">404-538-7731</a></div></div></div>
+              <div class="cc-card"><div class="cc-ic cci-violet"><i class="fa-brands fa-linkedin"></i></div><div><div class="cc-lbl">LinkedIn</div><div class="cc-val"><a href="https://www.linkedin.com/in/saraj-hameed-hameed-8964b8aa/" target="_blank" rel="noopener noreferrer">linkedin.com/in/saraj-hameed</a></div></div></div>
+              <div class="cc-card"><div class="cc-ic cci-amber"><i class="fa-solid fa-location-dot"></i></div><div><div class="cc-lbl">Location</div><div class="cc-val">Clarkston, GA, USA</div></div></div>
+              <div class="cc-card"><div class="cc-ic cci-green"><i class="fa-solid fa-circle-check"></i></div><div><div class="cc-lbl">Status</div><div class="cc-val"><span class="avail-pill" style="font-size:11px"><span class="avail-dot"></span>Open to Opportunities</span></div></div></div>
+            </div>
+
+            <div class="form-card">
+              <div class="sec-hd" style="margin-bottom:18px">
+                <div class="sec-ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-paper-plane"></i></div>
+                <div class="sec-title">Send a Message</div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input id="f-name" class="form-input" type="text" placeholder="Your name">
+                  <div class="form-err" id="e-name"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input id="f-email" class="form-input" type="email" placeholder="your@email.com">
+                  <div class="form-err" id="e-email"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject</label>
+                <input id="f-subject" class="form-input" type="text" placeholder="How can I help?">
+                <div class="form-err" id="e-subject"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea id="f-msg" class="form-input" placeholder="Write your message here…"></textarea>
+                <div class="form-err" id="e-msg"></div>
+              </div>
+              <button class="btn btn-indigo btn-block" id="send-btn" onclick="submitForm()">
+                <i class="fa-solid fa-paper-plane"></i>Send Message
+              </button>
+              <div class="form-success" id="form-success">
+                <i class="fa-solid fa-circle-check" style="color:#16a34a"></i>Message sent! I'll get back to you soon.
+              </div>
+              <p style="text-align:center;font-size:11px;color:#94a3b8;margin-top:10px"><i class="fa-solid fa-lock"></i> Your info is private and never shared.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-area -->
+  </div><!-- /main-col -->
+</div><!-- /shell -->
+
+<!-- Mobile overlay & drawer -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div class="sb-av">SH</div>
+      <div><div class="sb-name">Saraj Hameed</div><div class="sb-role">PM Specialist</div></div>
+    </div>
+    <button class="icon-btn" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <nav class="sb-nav" id="drawer-nav">
+    <button class="nav-btn active" data-page="home"><i class="fa-solid fa-house"></i>Overview</button>
+    <button class="nav-btn" data-page="about"><i class="fa-solid fa-circle-user"></i>About</button>
+    <button class="nav-btn" data-page="experience"><i class="fa-solid fa-briefcase"></i>Experience</button>
+    <button class="nav-btn" data-page="skills"><i class="fa-solid fa-bolt"></i>Skills</button>
+    <button class="nav-btn" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</button>
+  </nav>
+  <div class="sb-foot">
+    <div class="avail-pill"><span class="avail-dot"></span>Open to Opportunities</div>
+  </div>
+</div>
+
+<script>
+/* ── Page Labels ──────────────────────────────── */
+const LABELS = { home:'Overview', about:'About', experience:'Experience', skills:'Skills', contact:'Contact' };
+
+/* ── Router ───────────────────────────────────── */
+let current = 'home';
+let transitioning = false;
+let langAnimated = false;
+
+function navigate(id) {
+  if (id === current || transitioning) return;
+  transitioning = true;
+
+  // Fade out current
+  const prevFrame = document.getElementById('page-' + current);
+  prevFrame.classList.remove('active');
+
+  setTimeout(() => {
+    // Show next
+    const nextFrame = document.getElementById('page-' + id);
+    nextFrame.scrollTop = 0;
+    nextFrame.classList.add('active');
+    current = id;
+    transitioning = false;
+
+    // Update nav buttons
+    document.querySelectorAll('[data-page]').forEach(el => {
+      if (el.tagName === 'BUTTON') {
+        el.classList.toggle('active', el.dataset.page === id);
+      }
+    });
+
+    // Mobile title
+    document.getElementById('mob-title').textContent = LABELS[id] || '';
+
+    // Animate language bars when About is first shown
+    if (id === 'about' && !langAnimated) {
+      langAnimated = true;
+      setTimeout(() => {
+        document.querySelectorAll('.lang-bar[data-w]').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }, 100);
+    }
+  }, 200);
+}
+
+/* ── Wire up all [data-page] buttons ─────────── */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-page]');
+  if (!btn) return;
+  const page = btn.dataset.page;
+  if (!page) return;
+  navigate(page);
+  closeDrawer();
+});
+
+/* ── Experience accordion ─────────────────────── */
+function toggleExp(id) {
+  const item = document.getElementById(id);
+  item.classList.toggle('open');
+}
+
+/* ── Tab switcher (Experience page) ────────────── */
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', function() {
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      document.getElementById('tab-content-work').style.display = tab === 'work' ? 'block' : 'none';
+      document.getElementById('tab-content-certs').style.display = tab === 'certs' ? 'block' : 'none';
+    });
+  });
+});
+
+/* ── Mobile drawer ────────────────────────────── */
+document.getElementById('mob-open').addEventListener('click', function() {
+  document.getElementById('drawer').classList.add('open');
+  const ov = document.getElementById('overlay');
+  ov.style.display = 'block';
+  requestAnimationFrame(() => ov.classList.add('vis'));
+});
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  const ov = document.getElementById('overlay');
+  ov.classList.remove('vis');
+  setTimeout(() => { ov.style.display = 'none'; }, 260);
+}
+
+/* ── Contact form ─────────────────────────────── */
+function submitForm() {
+  const name    = document.getElementById('f-name');
+  const email   = document.getElementById('f-email');
+  const subject = document.getElementById('f-subject');
+  const msg     = document.getElementById('f-msg');
+  let valid = true;
+
+  function setErr(fieldId, errId, message) {
+    const field = document.getElementById(fieldId);
+    const err   = document.getElementById(errId);
+    if (message) {
+      field.classList.add('err');
+      err.textContent = message;
+      valid = false;
+    } else {
+      field.classList.remove('err');
+      err.textContent = '';
+    }
+  }
+
+  setErr('f-name',    'e-name',    name.value.trim()    ? '' : 'Name is required.');
+  const em = email.value.trim();
+  setErr('f-email',   'e-email',   !em ? 'Email is required.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? 'Enter a valid email.' : '');
+  setErr('f-subject', 'e-subject', subject.value.trim() ? '' : 'Subject is required.');
+  setErr('f-msg',     'e-msg',     msg.value.trim()     ? '' : 'Message cannot be empty.');
+
+  if (!valid) return;
+
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>Sending…';
+
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>Send Message';
+    btn.disabled = false;
+    [name, email, subject, msg].forEach(f => f.value = '');
+    document.getElementById('form-success').classList.add('show');
+  }, 1400);
+}
+
+// Clear field errors on input
+['f-name','f-email','f-subject','f-msg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    this.classList.remove('err');
+    const errId = 'e-' + id.slice(2);
+    const errEl = document.getElementById(errId);
+    if (errEl) errEl.textContent = '';
+  });
+});
+</script>
+</body>
+</html>

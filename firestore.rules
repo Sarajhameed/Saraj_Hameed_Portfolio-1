@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId || hasRole('admin');
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && request.auth.uid == userId || hasRole('admin');
+    }
+
+    match /helpRequests/{requestId} {
+      allow create: if true;
+      allow read: if hasRole('admin') || hasRole('volunteer');
+      allow update: if hasRole('admin') || hasRole('volunteer');
+    }
+
+    match /volunteers/{volunteerId} {
+      allow create: if isSignedIn();
+      allow read: if hasRole('admin');
+      allow update: if hasRole('admin');
+    }
+
+    match /resources/{resourceId} {
+      allow read: if true;
+      allow write: if hasRole('admin');
+    }
+
+    match /donations/{donationId} {
+      allow create: if true;
+      allow read: if hasRole('admin');
+      allow update: if hasRole('admin');
+    }
+  }
+}
+
